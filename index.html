@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDN HION - Kelas 6</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --accent: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 22px 16px;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+    }
+    header h1 { margin: 0; font-size: 1.7rem; }
+    header p { margin: 6px 0 0; opacity: 0.92; font-size: 0.95rem; }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fff;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+    nav button {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    nav button.active, nav button:hover {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+    main {
+      max-width: 860px;
+      margin: 20px auto;
+      padding: 0 14px 40px;
+    }
+    .tab { display: none; }
+    .tab.active { display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--primary); }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
+    .opsi {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .opsi:hover { border-color: var(--primary); background: #eff6ff; }
+    .opsi.benar { background: #dcfce7; border-color: #16a34a; font-weight: 700; }
+    .opsi.salah { background: #fee2e2; border-color: #dc2626; }
+    .bahas {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .bahas.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SDN HION — Kelas 6</h1>
+    <p>Papan Pengumuman &amp; Latihan Kuis Mandiri (Terhubung ke Google Sheets)</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="bukaTab('pengumuman', this)">Pengumuman</button>
+    <button onclick="bukaTab('kuis', this)">Kuis Latihan</button>
+  </nav>
+
+  <main>
+    <section id="pengumuman" class="tab active"></section>
+    <section id="kuis" class="tab"></section>
+  </main>
+
+  <script>
+    const CSV_PENGUMUMAN = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSo67Y_O2ZiADYkg2aiNsp5K-SaRxySD5WB7rr6Ug4l6R1DRmEahW8EtM6jbfJB2pvvQ_o0apr4gfk0/pub?gid=0&single=true&output=csv";
+    const CSV_SOAL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdUl_d6rHfbnlrKEbnNmuk3dgGRMCgGKRmidVdIbRmV7zn_XPDLQKi8GQ5Uktaq_MS_rDQ4B_zxVOl/pub?gid=0&single=true&output=csv";
+
+    let DATA_SOAL = [];
+
+    function bukaTab(id, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function parseCSV(teks) {
+      const rows = [];
+      let row = [], cur = "", inQuotes = false;
+      for (let i = 0; i < teks.length; i++) {
+        const ch = teks[i], next = teks[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === "," && !inQuotes) { row.push(cur.trim()); cur = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur.trim());
+          if (row.some(x => x !== "")) rows.push(row);
+          row = []; cur = "";
+        } else { cur += ch; }
+      }
+      if (cur.length || row.length) { row.push(cur.trim()); rows.push(row); }
+      if (!rows.length) return [];
+      const headers = rows.shift().map(h => h.toLowerCase());
+      return rows.map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ""])));
+    }
+
+    async function muatData() {
+      const elPengumuman = document.getElementById("pengumuman");
+      const elKuis = document.getElementById("kuis");
+      elPengumuman.innerHTML = `<div class="card">Memuat pengumuman...</div>`;
+      elKuis.innerHTML = `<div class="card">Memuat soal kuis...</div>`;
+
+      try {
+        const [resP, resS] = await Promise.all([fetch(CSV_PENGUMUMAN), fetch(CSV_SOAL)]);
+        const pengumuman = parseCSV(await resP.text());
+        const soalRows = parseCSV(await resS.text());
+
+        elPengumuman.innerHTML = pengumuman.map(p => `
+          <div class="card">
+            <div class="meta"><span class="badge">${p.label || "Info"}</span>${p.tanggal || ""}</div>
+            <div>${p.isi || ""}</div>
+          </div>
+        `).join("") || `<div class="card">Belum ada pengumuman.</div>`;
+
+        const huruf = { A: 0, B: 1, C: 2, D: 3 };
+        DATA_SOAL = soalRows.map(s => ({
+          mapel: s.mapel,
+          tanya: s.tanya,
+          pilihan: [s.a, s.b, s.c, s.d],
+          kunci: huruf[(s.kunci || "A").toUpperCase()] ?? 0,
+          bahas: s.bahas || ""
+        }));
+
+        elKuis.innerHTML = DATA_SOAL.map((s, idx) => `
+          <div class="card" id="soal-${idx}">
+            <div class="meta">${s.mapel} &bull; Soal ${idx + 1}</div>
+            <div><strong>${s.tanya}</strong></div>
+            ${s.pilihan.map((teks, i) =>
+              `<button class="opsi" onclick="jawab(${idx}, ${i}, this)">${String.fromCharCode(65 + i)}. ${teks}</button>`
+            ).join("")}
+            <div class="bahas" id="bahas-${idx}"></div>
+          </div>
+        `).join("") || `<div class="card">Belum ada soal.</div>`;
+      } catch (err) {
+        elPengumuman.innerHTML = `<div class="card">Gagal menarik data Sheets. Pastikan PC terkoneksi internet.</div>`;
+        elKuis.innerHTML = "";
+      }
+    }
+
+    function jawab(idxSoal, idxPilih, btn) {
+      const s = DATA_SOAL[idxSoal];
+      const card = document.getElementById(`soal-${idxSoal}`);
+      card.querySelectorAll(".opsi").forEach(b => b.classList.remove("benar", "salah"));
+      const bahasEl = document.getElementById(`bahas-${idxSoal}`);
+      if (idxPilih === s.kunci) {
+        btn.classList.add("benar");
+        bahasEl.textContent = "Benar! " + s.bahas;
+      } else {
+        btn.classList.add("salah");
+        bahasEl.textContent = "Belum tepat. " + s.bahas;
+      }
+      bahasEl.classList.add("show");
+    }
+
+    muatData();
+  </script>
+</body>
+</html>
+
