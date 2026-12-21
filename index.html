@@ -37,7 +37,7 @@
     header {
       background: linear-gradient(135deg, var(--primary) 0%, #3b7aa8 100%);
       color: #fff;
-      padding: 20px 16px 18px;
+      padding: 18px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -51,26 +51,25 @@
       gap: 12px;
     }
     .logo-badge {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.2);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.5px;
+      font-size: 15px;
       flex-shrink: 0;
     }
-    header h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
-    header p { font-size: 12.5px; opacity: 0.9; }
+    header h1 { font-size: 18px; font-weight: 700; }
+    header p { font-size: 12px; opacity: 0.9; }
 
     .top-nav {
       display: none;
       background: #fff;
       border-bottom: 1px solid var(--border);
       position: sticky;
-      top: 82px;
+      top: 78px;
       z-index: 15;
     }
     .top-nav-inner {
@@ -91,7 +90,6 @@
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s;
     }
     .nav-btn:hover, .nav-btn.active { background: var(--primary-light); color: var(--primary); }
 
@@ -105,20 +103,21 @@
     }
 
     .section-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       margin-bottom: 12px;
       color: var(--primary-dark);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
@@ -130,6 +129,37 @@
     .welcome-card h2 { font-size: 17px; color: var(--primary-dark); margin-bottom: 4px; }
     .welcome-card p { font-size: 13.5px; color: var(--muted); }
 
+    .info-banner {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .info-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .info-banner-title { font-weight: 700; color: #92400e; font-size: 12.5px; }
+    .info-toggle {
+      border: none;
+      background: var(--accent-soft);
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .info-item { padding: 4px 0; border-top: 1px dashed #fcd34d; }
+    .info-item:first-of-type { border-top: none; padding-top: 0; }
+
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -140,27 +170,25 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 12px;
+      padding: 13px 12px;
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.15s, border-color 0.15s;
     }
-    .quick-btn:active { transform: scale(0.98); }
     .quick-btn:hover { border-color: var(--primary); }
-    .quick-icon { font-size: 20px; margin-bottom: 4px; display: block; }
+    .quick-icon { font-size: 19px; margin-bottom: 3px; display: block; }
     .quick-label { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .quick-sub { font-size: 11.5px; color: var(--muted); }
 
     .badge {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 99px;
       background: var(--primary-light);
       color: var(--primary);
-      margin-right: 6px;
+      margin-right: 4px;
     }
     .badge.terbaru, .badge.penting { background: var(--danger-soft); color: var(--danger); }
     .badge.aktif { background: var(--accent-soft); color: var(--accent); }
@@ -178,22 +206,25 @@
 
     .sub-tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 12px;
       background: #e9eef4;
       padding: 4px;
       border-radius: 12px;
+      overflow-x: auto;
     }
     .sub-tab {
       flex: 1;
+      min-width: fit-content;
       border: none;
       background: transparent;
-      padding: 8px;
+      padding: 8px 10px;
       border-radius: 9px;
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       cursor: pointer;
+      white-space: nowrap;
     }
     .sub-tab.active {
       background: #fff;
@@ -201,12 +232,53 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
 
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-select {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .gallery-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #e2e8f0;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     .btn {
       display: inline-block;
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -228,7 +300,6 @@
       color: var(--text);
       font-size: 13.5px;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
     .quiz-option.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
@@ -242,13 +313,8 @@
       background: #f1f5f9;
       border-left: 3.5px solid var(--primary);
       font-size: 13px;
-      color: var(--text);
     }
-    .pembahasan-kunci {
-      font-weight: 700;
-      color: var(--success);
-      margin-bottom: 4px;
-    }
+    .pembahasan-kunci { font-weight: 700; color: var(--success); margin-bottom: 4px; }
 
     .score-box {
       background: var(--primary-light);
@@ -261,12 +327,7 @@
       color: var(--primary-dark);
     }
 
-    .status-msg {
-      text-align: center;
-      padding: 24px 16px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
+    .status-msg { text-align: center; padding: 22px 14px; color: var(--muted); font-size: 13.5px; }
 
     .bottom-nav {
       position: fixed;
@@ -320,11 +381,11 @@
   <nav class="top-nav" aria-label="Menu Utama">
     <div class="top-nav-inner">
       <button class="nav-btn active" onclick="showTab('beranda')">Beranda</button>
-      <button class="nav-btn" onclick="showTab('pengumuman')">Pengumuman</button>
       <button class="nav-btn" onclick="showTab('jadwal-tugas')">Jadwal &amp; Tugas</button>
       <button class="nav-btn" onclick="showTab('materi')">Materi</button>
-      <button class="nav-btn" onclick="showTab('kuis')">Kuis Latihan</button>
-      <button class="nav-btn" onclick="showTab('guru')">Guru &amp; Kontak</button>
+      <button class="nav-btn" onclick="showTab('kuis')">Kuis</button>
+      <button class="nav-btn" onclick="showTab('galeri')">Galeri</button>
+      <button class="nav-btn" onclick="showTab('guru')">Guru</button>
     </div>
   </nav>
 
@@ -332,15 +393,18 @@
     <section id="tab-beranda" class="section active">
       <div class="card welcome-card">
         <h2>Selamat Datang di Portal Kelas 6</h2>
-        <p>Pantau pengumuman terbaru, jadwal pelajaran, tugas sekolah, materi belajar, dan latihan kuis dalam satu tempat.</p>
+        <p>Jadwal pelajaran, PR, materi, kuis mandiri, dan arsip foto/video sekolah dalam satu tempat.</p>
+      </div>
+
+      <div id="home-info-banner" class="info-banner">
+        <div class="info-banner-top">
+          <span class="info-banner-title">📢 Pengumuman Terbaru</span>
+          <button id="home-info-toggle" class="info-toggle" style="display:none;" onclick="toggleInfoSemua()">Lihat semua</button>
+        </div>
+        <div id="home-info-list"></div>
       </div>
 
       <div class="quick-grid">
-        <button class="quick-btn" onclick="showTab('pengumuman')">
-          <span class="quick-icon">📢</span>
-          <span class="quick-label">Pengumuman</span>
-          <span class="quick-sub">Info terbaru</span>
-        </button>
         <button class="quick-btn" onclick="showTab('jadwal-tugas')">
           <span class="quick-icon">📅</span>
           <span class="quick-label">Jadwal &amp; Tugas</span>
@@ -356,18 +420,15 @@
           <span class="quick-label">Kuis</span>
           <span class="quick-sub">Latihan mandiri</span>
         </button>
+        <button class="quick-btn" onclick="showTab('galeri')">
+          <span class="quick-icon">🖼️</span>
+          <span class="quick-label">Galeri</span>
+          <span class="quick-sub">Foto &amp; YouTube</span>
+        </button>
       </div>
 
-      <div class="section-title">Pengumuman Terbaru</div>
-      <div id="home-pengumuman"><div class="status-msg">Memuat pengumuman...</div></div>
-
-      <div class="section-title" style="margin-top: 16px;">Tugas Aktif</div>
+      <div class="section-title">Tugas Aktif</div>
       <div id="home-tugas"><div class="status-msg">Memuat tugas...</div></div>
-    </section>
-
-    <section id="tab-pengumuman" class="section">
-      <div class="section-title">Papan Pengumuman</div>
-      <div id="list-pengumuman"><div class="status-msg">Memuat pengumuman...</div></div>
     </section>
 
     <section id="tab-jadwal-tugas" class="section">
@@ -395,6 +456,21 @@
       </div>
     </section>
 
+    <section id="tab-galeri" class="section">
+      <div class="section-title">Galeri &amp; Arsip Video</div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-galeri="kegiatan" onclick="setGaleriTab('kegiatan')">Kegiatan</button>
+        <button class="sub-tab" data-galeri="angkatan" onclick="setGaleriTab('angkatan')">Angkatan</button>
+        <button class="sub-tab" data-galeri="youtube" onclick="setGaleriTab('youtube')">Video YouTube</button>
+      </div>
+      <div class="filter-row">
+        <select id="filter-angkatan" class="filter-select" onchange="renderGaleri()">
+          <option value="">Semua Angkatan</option>
+        </select>
+      </div>
+      <div id="list-galeri"><div class="status-msg">Memuat galeri...</div></div>
+    </section>
+
     <section id="tab-guru" class="section">
       <div class="section-title">Guru &amp; Kontak Layanan</div>
       <div id="list-guru"><div class="status-msg">Memuat data guru...</div></div>
@@ -403,10 +479,10 @@
 
   <nav class="bottom-nav" aria-label="Menu Bawah">
     <button class="bnav-btn active" onclick="showTab('beranda')"><span class="icon">🏠</span><span>Beranda</span></button>
-    <button class="bnav-btn" onclick="showTab('pengumuman')"><span class="icon">📢</span><span>Info</span></button>
     <button class="bnav-btn" onclick="showTab('jadwal-tugas')"><span class="icon">📅</span><span>Jadwal</span></button>
     <button class="bnav-btn" onclick="showTab('materi')"><span class="icon">📚</span><span>Materi</span></button>
     <button class="bnav-btn" onclick="showTab('kuis')"><span class="icon">📝</span><span>Kuis</span></button>
+    <button class="bnav-btn" onclick="showTab('galeri')"><span class="icon">🖼️</span><span>Galeri</span></button>
     <button class="bnav-btn" onclick="showTab('guru')"><span class="icon">👩‍🏫</span><span>Guru</span></button>
   </nav>
 
@@ -414,20 +490,24 @@
     const SHEETS = {
       pengumuman: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSo67Y_O2ZiADYkg2aiNsp5K-SaRxySD5WB7rr6Ug4l6R1DRmEahW8EtM6jbfJB2pvvQ_o0apr4gfk0/pub?gid=0&single=true&output=csv",
       soal: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdUl_d6rHfbnlrKEbnNmuk3dgGRMCgGKRmidVdIbRmV7zn_XPDLQKi8GQ5Uktaq_MS_rDQ4B_zxVOl/pub?gid=0&single=true&output=csv",
-      jadwal: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR2jdzOYYmwnqCKiWYTuxfEnHIUOUDJmJYmgazSBE5f0Oborz9vwP3OuE-NLzuMhkRk2YI-ajrnBiVz/pub?gid=0&single=true&output=csv",
+      jadwal: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR2jdzOYYmwnqCKiWYTuxfEnHIUOUDJmJYmgazSBE5f0Oborz9vwP3OuE-NLzuMhkRk2YI-ajrnBiVz/pub?output=csv",
       tugas: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDn71eBnHqj9NmG1UWLTc5fIeO0H0f2wYoxIbWvirMro4BHguvP7aasZqMl83U3WdqzTSFWsE6tW-8/pub?gid=0&single=true&output=csv",
       materi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQw2D2_KnPYvSER8NjNJ5S1lffQ899r3v6UPLujAhARv67TqpdUvRafMWdilQEiaq1sATyLPKDLePBt/pub?gid=0&single=true&output=csv",
-      guru: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxiHqmzDXl1m0YSeMfddEdzc1QknjVJJdyGtvVUDnyg5rgz6IxDBfEXVGMaUpq_zxoq8KZ07EahwuZ/pub?gid=0&single=true&output=csv"
+      guru: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxiHqmzDXl1m0YSeMfddEdzc1QknjVJJdyGtvVUDnyg5rgz6IxDBfEXVGMaUpq_zxoq8KZ07EahwuZ/pub?gid=0&single=true&output=csv",
+      galeri: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQR0B_BZgufvPp4yLSK7qTl2jJb-rwEvKPTWOLVLU5y-o7OZEoMZOG71mO_9PpPlVJ3vRcHhGTWOO3/pub?output=csv"
     };
 
+    let dataPengumuman = [];
+    let tampilSemuaInfo = false;
     let dataSoal = [];
     let jawabanUser = {};
     let sudahDiperiksa = false;
+    let dataGaleri = [];
+    let galeriTabAktif = 'kegiatan';
 
     function showTab(name) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
-
       document.querySelectorAll('.nav-btn, .bnav-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll(`.nav-btn[onclick="showTab('${name}')"], .bnav-btn[onclick="showTab('${name}')"]`)
         .forEach(btn => btn.classList.add('active'));
@@ -435,8 +515,8 @@
     }
 
     function showSubTab(name) {
-      document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
-      document.querySelector(`.sub-tab[onclick="showSubTab('${name}')"]`).classList.add('active');
+      document.querySelectorAll('#tab-jadwal-tugas .sub-tab').forEach(b => b.classList.remove('active'));
+      document.querySelector(`#tab-jadwal-tugas .sub-tab[onclick="showSubTab('${name}')"]`).classList.add('active');
       document.getElementById('sub-jadwal').style.display = name === 'jadwal' ? 'block' : 'none';
       document.getElementById('sub-tugas').style.display = name === 'tugas' ? 'block' : 'none';
     }
@@ -470,233 +550,7 @@
     }
 
     async function fetchSheet(url) {
+      if (!url) return [];
       const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(url + sep + '_t=' + Date.now());
-      if (!res.ok) throw new Error('Gagal memuat data');
-      return parseCSV(await res.text());
-    }
-
-    function escapeHTML(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-      }[m]));
-    }
-
-    function badgeClass(label) {
-      const l = (label || '').toLowerCase();
-      if (l.includes('terbaru') || l.includes('penting')) return 'terbaru';
-      if (l.includes('aktif')) return 'aktif';
-      if (l.includes('selesai')) return 'selesai';
-      return '';
-    }
-
-    async function loadPengumuman() {
-      try {
-        const items = await fetchSheet(SHEETS.pengumuman);
-        if (!items.length) {
-          document.getElementById('list-pengumuman').innerHTML = '<div class="status-msg">Belum ada pengumuman.</div>';
-          document.getElementById('home-pengumuman').innerHTML = '<div class="status-msg">Belum ada pengumuman.</div>';
-          return;
-        }
-        const renderItem = i => `
-          <div class="card">
-            <div class="meta">
-              ${i.label ? `<span class="badge ${badgeClass(i.label)}">${escapeHTML(i.label)}</span>` : ''}
-              <span>${escapeHTML(i.tanggal)}</span>
-            </div>
-            <p>${escapeHTML(i.isi)}</p>
-          </div>`;
-        document.getElementById('list-pengumuman').innerHTML = items.map(renderItem).join('');
-        document.getElementById('home-pengumuman').innerHTML = items.slice(0, 2).map(renderItem).join('');
-      } catch {
-        document.getElementById('list-pengumuman').innerHTML = '<div class="status-msg">Gagal memuat pengumuman.</div>';
-        document.getElementById('home-pengumuman').innerHTML = '<div class="status-msg">Gagal memuat pengumuman.</div>';
-      }
-    }
-
-    async function loadJadwal() {
-      try {
-        const items = await fetchSheet(SHEETS.jadwal);
-        if (!items.length) {
-          document.getElementById('sub-jadwal').innerHTML = '<div class="status-msg">Belum ada jadwal pelajaran.</div>';
-          return;
-        }
-        document.getElementById('sub-jadwal').innerHTML = items.map(i => `
-          <div class="card">
-            <div class="meta">
-              <span class="badge">${escapeHTML(i.hari)}</span>
-              <span>${escapeHTML(i.jam)}</span>
-            </div>
-            <h3 style="font-size:15px; margin-bottom:2px;">${escapeHTML(i.mapel)}</h3>
-            <p style="font-size:13px; color:var(--muted);">
-              ${escapeHTML(i.guru)}${i.catatan ? ' • ' + escapeHTML(i.catatan) : ''}
-            </p>
-          </div>`).join('');
-      } catch {
-        document.getElementById('sub-jadwal').innerHTML = '<div class="status-msg">Gagal memuat jadwal.</div>';
-      }
-    }
-
-    async function loadTugas() {
-      try {
-        const items = await fetchSheet(SHEETS.tugas);
-        if (!items.length) {
-          document.getElementById('sub-tugas').innerHTML = '<div class="status-msg">Belum ada PR / tugas.</div>';
-          document.getElementById('home-tugas').innerHTML = '<div class="status-msg">Belum ada tugas aktif.</div>';
-          return;
-        }
-        const renderItem = i => `
-          <div class="card">
-            <div class="meta">
-              <span class="badge ${badgeClass(i.status)}">${escapeHTML(i.status || 'Tugas')}</span>
-              <span>${escapeHTML(i.mapel)}</span>
-              ${i.deadline ? `<span>• Tenggat: ${escapeHTML(i.deadline)}</span>` : ''}
-            </div>
-            <h3 style="font-size:15px; margin-bottom:2px;">${escapeHTML(i.judul)}</h3>
-            <p style="font-size:13px; color:var(--muted);">${escapeHTML(i.keterangan)}</p>
-          </div>`;
-        document.getElementById('sub-tugas').innerHTML = items.map(renderItem).join('');
-        document.getElementById('home-tugas').innerHTML = items.slice(0, 2).map(renderItem).join('');
-      } catch {
-        document.getElementById('sub-tugas').innerHTML = '<div class="status-msg">Gagal memuat tugas.</div>';
-        document.getElementById('home-tugas').innerHTML = '<div class="status-msg">Gagal memuat tugas.</div>';
-      }
-    }
-
-    async function loadMateri() {
-      try {
-        const items = await fetchSheet(SHEETS.materi);
-        if (!items.length) {
-          document.getElementById('list-materi').innerHTML = '<div class="status-msg">Belum ada materi belajar.</div>';
-          return;
-        }
-        document.getElementById('list-materi').innerHTML = items.map(i => `
-          <div class="card">
-            <div class="meta"><span class="badge">${escapeHTML(i.mapel)}</span></div>
-            <h3 style="font-size:15px; margin-bottom:4px;">${escapeHTML(i.judul)}</h3>
-            <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">${escapeHTML(i.ringkasan)}</p>
-            ${i.link ? `<a class="btn btn-outline" href="${escapeHTML(i.link)}" target="_blank" rel="noopener">Buka Materi</a>` : ''}
-          </div>`).join('');
-      } catch {
-        document.getElementById('list-materi').innerHTML = '<div class="status-msg">Gagal memuat materi.</div>';
-      }
-    }
-
-    async function loadGuru() {
-      try {
-        const items = await fetchSheet(SHEETS.guru);
-        if (!items.length) {
-          document.getElementById('list-guru').innerHTML = '<div class="status-msg">Belum ada data guru.</div>';
-          return;
-        }
-        document.getElementById('list-guru').innerHTML = items.map(i => `
-          <div class="card">
-            <div class="meta"><span class="badge">${escapeHTML(i.jabatan || 'Guru')}</span></div>
-            <h3 style="font-size:15.5px; margin-bottom:2px;">${escapeHTML(i.nama)}</h3>
-            <p style="font-size:13px; color:var(--muted);">
-              ${escapeHTML(i.mapel)}${i.jam_layanan ? ' • Layanan: ' + escapeHTML(i.jam_layanan) : ''}
-            </p>
-            ${i.kontak ? `<p style="font-size:13px; margin-top:6px;"><strong>Kontak:</strong> ${escapeHTML(i.kontak)}</p>` : ''}
-          </div>`).join('');
-      } catch {
-        document.getElementById('list-guru').innerHTML = '<div class="status-msg">Gagal memuat data guru.</div>';
-      }
-    }
-
-    function ambilKunci(s) {
-      return (s.kunci || s.jawaban || '').trim().toUpperCase().replace(/[^A-D]/g, '');
-    }
-
-    async function loadKuis() {
-      try {
-        const raw = await fetchSheet(SHEETS.soal);
-        dataSoal = raw.filter(s => (s.tanya || s.pertanyaan || '').trim() !== '');
-        if (!dataSoal.length) {
-          document.getElementById('list-kuis').innerHTML = '<div class="status-msg">Belum ada soal kuis.</div>';
-          return;
-        }
-        sudahDiperiksa = false;
-        renderKuis();
-        document.getElementById('quiz-actions').style.display = 'flex';
-      } catch {
-        document.getElementById('list-kuis').innerHTML = '<div class="status-msg">Gagal memuat soal kuis.</div>';
-      }
-    }
-
-    function renderKuis() {
-      document.getElementById('list-kuis').innerHTML = dataSoal.map((s, idx) => {
-        const pertanyaan = s.tanya || s.pertanyaan || '';
-        const noSoal = s.no || (idx + 1);
-        const mapel = s.mapel || '';
-        const kunci = ambilKunci(s);
-        const bahas = s.bahas || s.pembahasan || '';
-        const opsi = [
-          { key: 'A', text: s.a || s.opsi_a },
-          { key: 'B', text: s.b || s.opsi_b },
-          { key: 'C', text: s.c || s.opsi_c },
-          { key: 'D', text: s.d || s.opsi_d }
-        ].filter(o => (o.text || '').trim() !== '');
-
-        const teksKunci = opsi.find(o => o.key === kunci)?.text || '';
-
-        return `
-          <div class="card">
-            ${mapel ? `<div class="meta"><span class="badge">${escapeHTML(mapel)}</span></div>` : ''}
-            <p style="font-weight:600; margin-bottom:6px;">${escapeHTML(noSoal)}. ${escapeHTML(pertanyaan)}</p>
-            ${opsi.map(o => {
-              let cls = 'quiz-option';
-              if (jawabanUser[idx] === o.key) cls += ' selected';
-              if (sudahDiperiksa) {
-                if (o.key === kunci) cls += ' correct';
-                else if (jawabanUser[idx] === o.key && o.key !== kunci) cls += ' wrong';
-              }
-              return `<button class="${cls}" onclick="pilihOpsi(${idx}, '${o.key}')" ${sudahDiperiksa ? 'disabled' : ''}><strong>${o.key}.</strong> ${escapeHTML(o.text)}</button>`;
-            }).join('')}
-            ${sudahDiperiksa ? `
-              <div class="pembahasan-box">
-                <div class="pembahasan-kunci">Jawaban Benar: ${escapeHTML(kunci || '-')}${teksKunci ? ' — ' + escapeHTML(teksKunci) : ''}</div>
-                <div>${bahas ? escapeHTML(bahas) : 'Belum ada catatan pembahasan untuk soal ini.'}</div>
-              </div>
-            ` : ''}
-          </div>`;
-      }).join('');
-    }
-
-    function pilihOpsi(idx, key) {
-      if (sudahDiperiksa) return;
-      jawabanUser[idx] = key;
-      renderKuis();
-    }
-
-    function cekNilai() {
-      let benar = 0;
-      dataSoal.forEach((s, idx) => {
-        const kunci = ambilKunci(s);
-        if (kunci && (jawabanUser[idx] || '').toUpperCase() === kunci) benar++;
-      });
-      const skor = Math.round((benar / dataSoal.length) * 100);
-      const box = document.getElementById('quiz-score');
-      box.style.display = 'block';
-      box.textContent = `Nilai Kamu: ${skor} (${benar} benar dari ${dataSoal.length} soal)`;
-      sudahDiperiksa = true;
-      renderKuis();
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function resetKuis() {
-      jawabanUser = {};
-      sudahDiperiksa = false;
-      document.getElementById('quiz-score').style.display = 'none';
-      renderKuis();
-    }
-
-    loadPengumuman();
-    loadJadwal();
-    loadTugas();
-    loadMateri();
-    loadKuis();
-    loadGuru();
-  </script>
-</body>
-</html>
+      const res = await fetch(url + sep + '_t='
 
