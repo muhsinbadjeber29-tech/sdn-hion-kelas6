@@ -3,218 +3,714 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SDN HION - Kelas 6</title>
+  <title>SDN HION — Kelas 6</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --primary: #2c5f8a;
+      --primary-light: #e8f1f8;
+      --primary-dark: #1d4261;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --primary: #1e3a8a;
-      --accent: #dc2626;
-      --text: #0f172a;
-      --muted: #475569;
+      --text: #1e293b;
+      --muted: #64748b;
       --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      padding-bottom: 84px; /* ruang untuk bottom bar di HP */
     }
+
+    /* Header */
     header {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, #3b7aa8 100%);
       color: #fff;
-      padding: 22px 16px;
-      text-align: center;
-      border-bottom: 5px solid var(--accent);
-    }
-    header h1 { margin: 0; font-size: 1.7rem; }
-    header p { margin: 6px 0 0; opacity: 0.92; font-size: 0.95rem; }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: #fff;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 20px 16px 18px;
       position: sticky;
       top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 12px rgba(29, 66, 97, 0.18);
     }
-    nav button {
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    header h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    header p {
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    /* Desktop Top Tabs */
+    .top-nav {
+      display: none;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 82px;
+      z-index: 15;
+    }
+    .top-nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      padding: 8px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
       border: none;
       background: transparent;
-      font-weight: 700;
-      color: var(--text);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
     }
-    nav button.active, nav button:hover {
-      background: #eff6ff;
-      color: var(--primary);
-    }
+    .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
+    .nav-btn.active { background: var(--primary-light); color: var(--primary); }
+
+    /* Main Container */
     main {
-      max-width: 860px;
-      margin: 20px auto;
-      padding: 0 14px 40px;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
     }
-    .tab { display: none; }
-    .tab.active { display: grid; gap: 14px; }
+
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
-    .card h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--primary); }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eef5fb 100%);
+      border-left: 4px solid var(--primary);
+    }
+    .welcome-card h2 {
+      font-size: 17px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .welcome-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Quick Grid on Home */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .quick-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .quick-btn:active { transform: scale(0.98); }
+    .quick-btn:hover { border-color: var(--primary); }
+    .quick-icon { font-size: 20px; margin-bottom: 4px; display: block; }
+    .quick-label { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .quick-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Badges */
     .badge {
       display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--primary-light);
+      color: var(--primary);
       margin-right: 6px;
     }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
-    .opsi {
+    .badge.terbaru, .badge.penting { background: var(--danger-soft); color: var(--danger); }
+    .badge.aktif { background: var(--accent-soft); color: var(--accent); }
+    .badge.selesai { background: var(--success-soft); color: var(--success); }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* Sub-tabs (Jadwal & Tugas) */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #e9eef4;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .sub-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Quiz */
+    .quiz-option {
       display: block;
       width: 100%;
       text-align: left;
+      padding: 10px 12px;
       margin-top: 8px;
-      padding: 11px 14px;
+      border: 1.5px solid var(--border);
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      font-size: 0.98rem;
+      background: #fff;
+      color: var(--text);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-option.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); font-weight: 700; }
+    .quiz-option.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .score-box {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Loading & Empty */
+    .status-msg {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px 8px;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 2px;
       cursor: pointer;
     }
-    .opsi:hover { border-color: var(--primary); background: #eff6ff; }
-    .opsi.benar { background: #dcfce7; border-color: #16a34a; font-weight: 700; }
-    .opsi.salah { background: #fee2e2; border-color: #dc2626; }
-    .bahas {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      font-size: 0.92rem;
-      display: none;
+    .bnav-btn .icon { font-size: 18px; line-height: 1.1; }
+    .bnav-btn.active { color: var(--primary); }
+
+    /* Responsive Desktop */
+    @media (min-width: 680px) {
+      body { padding-bottom: 32px; }
+      .bottom-nav { display: none; }
+      .top-nav { display: block; }
+      .quick-grid { grid-template-columns: repeat(4, 1fr); }
     }
-    .bahas.show { display: block; }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>SDN HION — Kelas 6</h1>
-    <p>Papan Pengumuman &amp; Latihan Kuis Mandiri (Terhubung ke Google Sheets)</p>
+    <div class="header-inner">
+      <div class="logo-badge">SH6</div>
+      <div>
+        <h1>SDN HION — Kelas 6</h1>
+        <p>Portal Informasi, Jadwal &amp; Latihan Belajar</p>
+      </div>
+    </div>
   </header>
 
-  <nav>
-    <button class="active" onclick="bukaTab('pengumuman', this)">Pengumuman</button>
-    <button onclick="bukaTab('kuis', this)">Kuis Latihan</button>
+  <nav class="top-nav" aria-label="Menu Utama">
+    <div class="top-nav-inner">
+      <button class="nav-btn active" onclick="showTab('beranda')">Beranda</button>
+      <button class="nav-btn" onclick="showTab('pengumuman')">Pengumuman</button>
+      <button class="nav-btn" onclick="showTab('jadwal-tugas')">Jadwal &amp; Tugas</button>
+      <button class="nav-btn" onclick="showTab('materi')">Materi</button>
+      <button class="nav-btn" onclick="showTab('kuis')">Kuis Latihan</button>
+      <button class="nav-btn" onclick="showTab('guru')">Guru &amp; Kontak</button>
+    </div>
   </nav>
 
   <main>
-    <section id="pengumuman" class="tab active"></section>
-    <section id="kuis" class="tab"></section>
+    <!-- BERANDA -->
+    <section id="tab-beranda" class="section active">
+      <div class="card welcome-card">
+        <h2>Selamat Datang di Portal Kelas 6</h2>
+        <p>Pantau pengumuman terbaru, jadwal pelajaran, tugas sekolah, materi belajar, dan latihan kuis dalam satu tempat.</p>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="showTab('pengumuman')">
+          <span class="quick-icon">📢</span>
+          <span class="quick-label">Pengumuman</span>
+          <span class="quick-sub">Info terbaru</span>
+        </button>
+        <button class="quick-btn" onclick="showTab('jadwal-tugas')">
+          <span class="quick-icon">📅</span>
+          <span class="quick-label">Jadwal &amp; Tugas</span>
+          <span class="quick-sub">Pelajaran &amp; PR</span>
+        </button>
+        <button class="quick-btn" onclick="showTab('materi')">
+          <span class="quick-icon">📚</span>
+          <span class="quick-label">Materi</span>
+          <span class="quick-sub">Modul belajar</span>
+        </button>
+        <button class="quick-btn" onclick="showTab('kuis')">
+          <span class="quick-icon">📝</span>
+          <span class="quick-label">Kuis</span>
+          <span class="quick-sub">Latihan mandiri</span>
+        </button>
+      </div>
+
+      <div class="section-title">Pengumuman Terbaru</div>
+      <div id="home-pengumuman"><div class="status-msg">Memuat pengumuman...</div></div>
+
+      <div class="section-title" style="margin-top: 16px;">Tugas Aktif</div>
+      <div id="home-tugas"><div class="status-msg">Memuat tugas...</div></div>
+    </section>
+
+    <!-- PENGUMUMAN -->
+    <section id="tab-pengumuman" class="section">
+      <div class="section-title">Papan Pengumuman</div>
+      <div id="list-pengumuman"><div class="status-msg">Memuat pengumuman...</div></div>
+    </section>
+
+    <!-- JADWAL & TUGAS -->
+    <section id="tab-jadwal-tugas" class="section">
+      <div class="section-title">Jadwal &amp; Tugas</div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="showSubTab('jadwal')">Jadwal Pelajaran</button>
+        <button class="sub-tab" onclick="showSubTab('tugas')">PR &amp; Tugas</button>
+      </div>
+      <div id="sub-jadwal"><div class="status-msg">Memuat jadwal...</div></div>
+      <div id="sub-tugas" style="display:none;"><div class="status-msg">Memuat tugas...</div></div>
+    </section>
+
+    <!-- MATERI -->
+    <section id="tab-materi" class="section">
+      <div class="section-title">Materi &amp; Modul Belajar</div>
+      <div id="list-materi"><div class="status-msg">Memuat materi...</div></div>
+    </section>
+
+    <!-- KUIS -->
+    <section id="tab-kuis" class="section">
+      <div class="section-title">Kuis Latihan Mandiri</div>
+      <div id="quiz-score" class="score-box" style="display:none;"></div>
+      <div id="list-kuis"><div class="status-msg">Memuat soal kuis...</div></div>
+      <div id="quiz-actions" style="display:none; margin-top: 12px; display:none; gap: 8px;">
+        <button class="btn" onclick="cekNilai()">Periksa Nilai</button>
+        <button class="btn btn-outline" onclick="resetKuis()">Ulangi Kuis</button>
+      </div>
+    </section>
+
+    <!-- GURU -->
+    <section id="tab-guru" class="section">
+      <div class="section-title">Guru &amp; Kontak Layanan</div>
+      <div id="list-guru"><div class="status-msg">Memuat data guru...</div></div>
+    </section>
   </main>
 
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav" aria-label="Menu Bawah">
+    <button class="bnav-btn active" onclick="showTab('beranda')">
+      <span class="icon">🏠</span><span>Beranda</span>
+    </button>
+    <button class="bnav-btn" onclick="showTab('pengumuman')">
+      <span class="icon">📢</span><span>Info</span>
+    </button>
+    <button class="bnav-btn" onclick="showTab('jadwal-tugas')">
+      <span class="icon">📅</span><span>Jadwal</span>
+    </button>
+    <button class="bnav-btn" onclick="showTab('materi')">
+      <span class="icon">📚</span><span>Materi</span>
+    </button>
+    <button class="bnav-btn" onclick="showTab('kuis')">
+      <span class="icon">📝</span><span>Kuis</span>
+    </button>
+    <button class="bnav-btn" onclick="showTab('guru')">
+      <span class="icon">👩‍🏫</span><span>Guru</span>
+    </button>
+  </nav>
+
   <script>
-    const CSV_PENGUMUMAN = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSo67Y_O2ZiADYkg2aiNsp5K-SaRxySD5WB7rr6Ug4l6R1DRmEahW8EtM6jbfJB2pvvQ_o0apr4gfk0/pub?gid=0&single=true&output=csv";
-    const CSV_SOAL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdUl_d6rHfbnlrKEbnNmuk3dgGRMCgGKRmidVdIbRmV7zn_XPDLQKi8GQ5Uktaq_MS_rDQ4B_zxVOl/pub?gid=0&single=true&output=csv";
+    const SHEETS = {
+      pengumuman: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSo67Y_O2ZiADYkg2aiNsp5K-SaRxySD5WB7rr6Ug4l6R1DRmEahW8EtM6jbfJB2pvvQ_o0apr4gfk0/pub?gid=0&single=true&output=csv",
+      soal: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdUl_d6rHfbnlrKEbnNmuk3dgGRMCgGKRmidVdIbRmV7zn_XPDLQKi8GQ5Uktaq_MS_rDQ4B_zxVOl/pub?gid=0&single=true&output=csv",
+      jadwal: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR2jdzOYYmwnqCKiWYTuxfEnHIUOUDJmJYmgazSBE5f0Oborz9vwP3OuE-NLzuMhkRk2YI-ajrnBiVz/pub?output=csv",
+      tugas: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDn71eBnHqj9NmG1UWLTc5fIeO0H0f2wYoxIbWvirMro4BHguvP7aasZqMl83U3WdqzTSFWsE6tW-8/pub?gid=0&single=true&output=csv",
+      materi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQw2D2_KnPYvSER8NjNJ5S1lffQ899r3v6UPLujAhARv67TqpdUvRafMWdilQEiaq1sATyLPKDLePBt/pub?gid=0&single=true&output=csv",
+      guru: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxiHqmzDXl1m0YSeMfddEdzc1QknjVJJdyGtvVUDnyg5rgz6IxDBfEXVGMaUpq_zxoq8KZ07EahwuZ/pub?gid=0&single=true&output=csv"
+    };
 
-    let DATA_SOAL = [];
+    let dataSoal = [];
+    let jawabanUser = {};
 
-    function bukaTab(id, btn) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      btn.classList.add("active");
+    function showTab(name) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+
+      document.querySelectorAll('.nav-btn, .bnav-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll(`.nav-btn[onclick="showTab('${name}')"], .bnav-btn[onclick="showTab('${name}')"]`)
+        .forEach(btn => btn.classList.add('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function parseCSV(teks) {
+    function showSubTab(name) {
+      document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      document.querySelector(`.sub-tab[onclick="showSubTab('${name}')"]`).classList.add('active');
+      document.getElementById('sub-jadwal').style.display = name === 'jadwal' ? 'block' : 'none';
+      document.getElementById('sub-tugas').style.display = name === 'tugas' ? 'block' : 'none';
+    }
+
+    // Parser CSV aman untuk koma di dalam tanda kutip
+    function parseCSV(text) {
       const rows = [];
-      let row = [], cur = "", inQuotes = false;
-      for (let i = 0; i < teks.length; i++) {
-        const ch = teks[i], next = teks[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === "," && !inQuotes) { row.push(cur.trim()); cur = ""; }
-        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-          if (ch === "\r" && next === "\n") i++;
-          row.push(cur.trim());
-          if (row.some(x => x !== "")) rows.push(row);
-          row = []; cur = "";
-        } else { cur += ch; }
+      let row = [], val = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
+        else if (c === '"') { inQuotes = !inQuotes; }
+        else if (c === ',' && !inQuotes) { row.push(val.trim()); val = ''; }
+        else if ((c === '\n' || c === '\r') && !inQuotes) {
+          if (c === '\r' && next === '\n') i++;
+          row.push(val.trim());
+          if (row.some(x => x !== '')) rows.push(row);
+          row = []; val = '';
+        } else { val += c; }
       }
-      if (cur.length || row.length) { row.push(cur.trim()); rows.push(row); }
-      if (!rows.length) return [];
-      const headers = rows.shift().map(h => h.toLowerCase());
-      return rows.map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ""])));
+      if (val !== '' || row.length > 0) {
+        row.push(val.trim());
+        if (row.some(x => x !== '')) rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = r[idx] || '');
+        return obj;
+      });
     }
 
-    async function muatData() {
-      const elPengumuman = document.getElementById("pengumuman");
-      const elKuis = document.getElementById("kuis");
-      elPengumuman.innerHTML = `<div class="card">Memuat pengumuman...</div>`;
-      elKuis.innerHTML = `<div class="card">Memuat soal kuis...</div>`;
+    async function fetchSheet(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Gagal memuat data');
+      const text = await res.text();
+      return parseCSV(text);
+    }
 
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+
+    function badgeClass(label) {
+      const l = (label || '').toLowerCase();
+      if (l.includes('terbaru') || l.includes('penting')) return 'terbaru';
+      if (l.includes('aktif')) return 'aktif';
+      if (l.includes('selesai')) return 'selesai';
+      return '';
+    }
+
+    async function loadPengumuman() {
       try {
-        const [resP, resS] = await Promise.all([fetch(CSV_PENGUMUMAN), fetch(CSV_SOAL)]);
-        const pengumuman = parseCSV(await resP.text());
-        const soalRows = parseCSV(await resS.text());
-
-        elPengumuman.innerHTML = pengumuman.map(p => `
+        const items = await fetchSheet(SHEETS.pengumuman);
+        if (!items.length) {
+          document.getElementById('list-pengumuman').innerHTML = '<div class="status-msg">Belum ada pengumuman.</div>';
+          document.getElementById('home-pengumuman').innerHTML = '<div class="status-msg">Belum ada pengumuman.</div>';
+          return;
+        }
+        const renderItem = i => `
           <div class="card">
-            <div class="meta"><span class="badge">${p.label || "Info"}</span>${p.tanggal || ""}</div>
-            <div>${p.isi || ""}</div>
-          </div>
-        `).join("") || `<div class="card">Belum ada pengumuman.</div>`;
-
-        const huruf = { A: 0, B: 1, C: 2, D: 3 };
-        DATA_SOAL = soalRows.map(s => ({
-          mapel: s.mapel,
-          tanya: s.tanya,
-          pilihan: [s.a, s.b, s.c, s.d],
-          kunci: huruf[(s.kunci || "A").toUpperCase()] ?? 0,
-          bahas: s.bahas || ""
-        }));
-
-        elKuis.innerHTML = DATA_SOAL.map((s, idx) => `
-          <div class="card" id="soal-${idx}">
-            <div class="meta">${s.mapel} &bull; Soal ${idx + 1}</div>
-            <div><strong>${s.tanya}</strong></div>
-            ${s.pilihan.map((teks, i) =>
-              `<button class="opsi" onclick="jawab(${idx}, ${i}, this)">${String.fromCharCode(65 + i)}. ${teks}</button>`
-            ).join("")}
-            <div class="bahas" id="bahas-${idx}"></div>
-          </div>
-        `).join("") || `<div class="card">Belum ada soal.</div>`;
-      } catch (err) {
-        elPengumuman.innerHTML = `<div class="card">Gagal menarik data Sheets. Pastikan PC terkoneksi internet.</div>`;
-        elKuis.innerHTML = "";
+            <div class="meta">
+              ${i.label ? `<span class="badge ${badgeClass(i.label)}">${escapeHTML(i.label)}</span>` : ''}
+              <span>${escapeHTML(i.tanggal)}</span>
+            </div>
+            <p>${escapeHTML(i.isi)}</p>
+          </div>`;
+        document.getElementById('list-pengumuman').innerHTML = items.map(renderItem).join('');
+        document.getElementById('home-pengumuman').innerHTML = items.slice(0, 2).map(renderItem).join('');
+      } catch {
+        document.getElementById('list-pengumuman').innerHTML = '<div class="status-msg">Gagal memuat pengumuman.</div>';
+        document.getElementById('home-pengumuman').innerHTML = '<div class="status-msg">Gagal memuat pengumuman.</div>';
       }
     }
 
-    function jawab(idxSoal, idxPilih, btn) {
-      const s = DATA_SOAL[idxSoal];
-      const card = document.getElementById(`soal-${idxSoal}`);
-      card.querySelectorAll(".opsi").forEach(b => b.classList.remove("benar", "salah"));
-      const bahasEl = document.getElementById(`bahas-${idxSoal}`);
-      if (idxPilih === s.kunci) {
-        btn.classList.add("benar");
-        bahasEl.textContent = "Benar! " + s.bahas;
-      } else {
-        btn.classList.add("salah");
-        bahasEl.textContent = "Belum tepat. " + s.bahas;
+    async function loadJadwal() {
+      try {
+        const items = await fetchSheet(SHEETS.jadwal);
+        if (!items.length) {
+          document.getElementById('sub-jadwal').innerHTML = '<div class="status-msg">Belum ada jadwal pelajaran.</div>';
+          return;
+        }
+        document.getElementById('sub-jadwal').innerHTML = items.map(i => `
+          <div class="card">
+            <div class="meta">
+              <span class="badge">${escapeHTML(i.hari)}</span>
+              <span>${escapeHTML(i.jam)}</span>
+            </div>
+            <h3 style="font-size:15px; margin-bottom:2px;">${escapeHTML(i.mapel)}</h3>
+            <p style="font-size:13px; color:var(--muted);">
+              ${escapeHTML(i.guru)}${i.catatan ? ' • ' + escapeHTML(i.catatan) : ''}
+            </p>
+          </div>`).join('');
+      } catch {
+        document.getElementById('sub-jadwal').innerHTML = '<div class="status-msg">Gagal memuat jadwal.</div>';
       }
-      bahasEl.classList.add("show");
     }
 
-    muatData();
+    async function loadTugas() {
+      try {
+        const items = await fetchSheet(SHEETS.tugas);
+        if (!items.length) {
+          document.getElementById('sub-tugas').innerHTML = '<div class="status-msg">Belum ada PR / tugas.</div>';
+          document.getElementById('home-tugas').innerHTML = '<div class="status-msg">Belum ada tugas aktif.</div>';
+          return;
+        }
+        const renderItem = i => `
+          <div class="card">
+            <div class="meta">
+              <span class="badge ${badgeClass(i.status)}">${escapeHTML(i.status || 'Tugas')}</span>
+              <span>${escapeHTML(i.mapel)}</span>
+              ${i.deadline ? `<span>• Tenggat: ${escapeHTML(i.deadline)}</span>` : ''}
+            </div>
+            <h3 style="font-size:15px; margin-bottom:2px;">${escapeHTML(i.judul)}</h3>
+            <p style="font-size:13px; color:var(--muted);">${escapeHTML(i.keterangan)}</p>
+          </div>`;
+        document.getElementById('sub-tugas').innerHTML = items.map(renderItem).join('');
+        document.getElementById('home-tugas').innerHTML = items.slice(0, 2).map(renderItem).join('');
+      } catch {
+        document.getElementById('sub-tugas').innerHTML = '<div class="status-msg">Gagal memuat tugas.</div>';
+        document.getElementById('home-tugas').innerHTML = '<div class="status-msg">Gagal memuat tugas.</div>';
+      }
+    }
+
+    async function loadMateri() {
+      try {
+        const items = await fetchSheet(SHEETS.materi);
+        if (!items.length) {
+          document.getElementById('list-materi').innerHTML = '<div class="status-msg">Belum ada materi belajar.</div>';
+          return;
+        }
+        document.getElementById('list-materi').innerHTML = items.map(i => `
+          <div class="card">
+            <div class="meta"><span class="badge">${escapeHTML(i.mapel)}</span></div>
+            <h3 style="font-size:15px; margin-bottom:4px;">${escapeHTML(i.judul)}</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">${escapeHTML(i.ringkasan)}</p>
+            ${i.link ? `<a class="btn btn-outline" href="${escapeHTML(i.link)}" target="_blank" rel="noopener">Buka Materi</a>` : ''}
+          </div>`).join('');
+      } catch {
+        document.getElementById('list-materi').innerHTML = '<div class="status-msg">Gagal memuat materi.</div>';
+      }
+    }
+
+    async function loadGuru() {
+      try {
+        const items = await fetchSheet(SHEETS.guru);
+        if (!items.length) {
+          document.getElementById('list-guru').innerHTML = '<div class="status-msg">Belum ada data guru.</div>';
+          return;
+        }
+        document.getElementById('list-guru').innerHTML = items.map(i => `
+          <div class="card">
+            <div class="meta"><span class="badge">${escapeHTML(i.jabatan || 'Guru')}</span></div>
+            <h3 style="font-size:15.5px; margin-bottom:2px;">${escapeHTML(i.nama)}</h3>
+            <p style="font-size:13px; color:var(--muted);">
+              ${escapeHTML(i.mapel)}${i.jam_layanan ? ' • Layanan: ' + escapeHTML(i.jam_layanan) : ''}
+            </p>
+            ${i.kontak ? `<p style="font-size:13px; margin-top:6px;"><strong>Kontak:</strong> ${escapeHTML(i.kontak)}</p>` : ''}
+          </div>`).join('');
+      } catch {
+        document.getElementById('list-guru').innerHTML = '<div class="status-msg">Gagal memuat data guru.</div>';
+      }
+    }
+
+    async function loadKuis() {
+      try {
+        dataSoal = await fetchSheet(SHEETS.soal);
+        if (!dataSoal.length) {
+          document.getElementById('list-kuis').innerHTML = '<div class="status-msg">Belum ada soal kuis.</div>';
+          return;
+        }
+        renderKuis(false);
+        document.getElementById('quiz-actions').style.display = 'flex';
+      } catch {
+        document.getElementById('list-kuis').innerHTML = '<div class="status-msg">Gagal memuat soal kuis.</div>';
+      }
+    }
+
+    function renderKuis(showResult) {
+      document.getElementById('list-kuis').innerHTML = dataSoal.map((s, idx) => {
+        const kunci = (s.jawaban || '').trim().toUpperCase();
+        const opsi = [
+          { key: 'A', text: s.opsi_a },
+          { key: 'B', text: s.opsi_b },
+          { key: 'C', text: s.opsi_c },
+          { key: 'D', text: s.opsi_d }
+        ].filter(o => o.text);
+        return `
+          <div class="card">
+            <p style="font-weight:600; margin-bottom:6px;">${escapeHTML(s.no || (idx + 1))}. ${escapeHTML(s.pertanyaan)}</p>
+            ${opsi.map(o => {
+              let cls = 'quiz-option';
+              if (jawabanUser[idx] === o.key) cls += ' selected';
+              if (showResult) {
+                if (o.key === kunci) cls += ' correct';
+                else if (jawabanUser[idx] === o.key && o.key !== kunci) cls += ' wrong';
+              }
+              return `<button class="${cls}" onclick="pilihOpsi(${idx}, '${o.key}')" ${showResult ? 'disabled' : ''}><strong>${o.key}.</strong> ${escapeHTML(o.text)}</button>`;
+            }).join('')}
+          </div>`;
+      }).join('');
+    }
+
+    function pilihOpsi(idx, key) {
+      jawabanUser[idx] = key;
+      renderKuis(false);
+    }
+
+    function cekNilai() {
+      let benar = 0;
+      dataSoal.forEach((s, idx) => {
+        if ((jawabanUser[idx] || '').toUpperCase() === (s.jawaban || '').trim().toUpperCase()) benar++;
+      });
+      const skor = Math.round((benar / dataSoal.length) * 100);
+      const box = document.getElementById('quiz-score');
+      box.style.display = 'block';
+      box.textContent = `Nilai Kamu: ${skor} (${benar} benar dari ${dataSoal.length} soal)`;
+      renderKuis(true);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetKuis() {
+      jawabanUser = {};
+      document.getElementById('quiz-score').style.display = 'none';
+      renderKuis(false);
+    }
+
+    // Muat semua data saat halaman dibuka
+    loadPengumuman();
+    loadJadwal();
+    loadTugas();
+    loadMateri();
+    loadKuis();
+    loadGuru();
   </script>
 </body>
 </html>
