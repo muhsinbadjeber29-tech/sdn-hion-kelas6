@@ -380,12 +380,12 @@
 
   <nav class="top-nav" aria-label="Menu Utama">
     <div class="top-nav-inner">
-      <button class="nav-btn active" onclick="showTab('beranda')">Beranda</button>
-      <button class="nav-btn" onclick="showTab('jadwal-tugas')">Jadwal &amp; Tugas</button>
-      <button class="nav-btn" onclick="showTab('materi')">Materi</button>
-      <button class="nav-btn" onclick="showTab('kuis')">Kuis</button>
-      <button class="nav-btn" onclick="showTab('galeri')">Galeri</button>
-      <button class="nav-btn" onclick="showTab('guru')">Guru</button>
+      <button class="nav-btn active" type="button" data-tab="beranda">Beranda</button>
+      <button class="nav-btn" type="button" data-tab="jadwal-tugas">Jadwal &amp; Tugas</button>
+      <button class="nav-btn" type="button" data-tab="materi">Materi</button>
+      <button class="nav-btn" type="button" data-tab="kuis">Kuis</button>
+      <button class="nav-btn" type="button" data-tab="galeri">Galeri</button>
+      <button class="nav-btn" type="button" data-tab="guru">Guru</button>
     </div>
   </nav>
 
@@ -399,28 +399,28 @@
       <div id="home-info-banner" class="info-banner">
         <div class="info-banner-top">
           <span class="info-banner-title">📢 Pengumuman Terbaru</span>
-          <button id="home-info-toggle" class="info-toggle" style="display:none;" onclick="toggleInfoSemua()">Lihat semua</button>
+          <button id="home-info-toggle" class="info-toggle" type="button" style="display:none;">Lihat semua</button>
         </div>
         <div id="home-info-list"></div>
       </div>
 
       <div class="quick-grid">
-        <button class="quick-btn" onclick="showTab('jadwal-tugas')">
+        <button class="quick-btn" type="button" data-tab="jadwal-tugas">
           <span class="quick-icon">📅</span>
           <span class="quick-label">Jadwal &amp; Tugas</span>
           <span class="quick-sub">Pelajaran &amp; PR</span>
         </button>
-        <button class="quick-btn" onclick="showTab('materi')">
+        <button class="quick-btn" type="button" data-tab="materi">
           <span class="quick-icon">📚</span>
           <span class="quick-label">Materi</span>
           <span class="quick-sub">Modul belajar</span>
         </button>
-        <button class="quick-btn" onclick="showTab('kuis')">
+        <button class="quick-btn" type="button" data-tab="kuis">
           <span class="quick-icon">📝</span>
           <span class="quick-label">Kuis</span>
           <span class="quick-sub">Latihan mandiri</span>
         </button>
-        <button class="quick-btn" onclick="showTab('galeri')">
+        <button class="quick-btn" type="button" data-tab="galeri">
           <span class="quick-icon">🖼️</span>
           <span class="quick-label">Galeri</span>
           <span class="quick-sub">Foto &amp; YouTube</span>
@@ -434,8 +434,8 @@
     <section id="tab-jadwal-tugas" class="section">
       <div class="section-title">Jadwal &amp; Tugas</div>
       <div class="sub-tabs">
-        <button class="sub-tab active" onclick="showSubTab('jadwal')">Jadwal Pelajaran</button>
-        <button class="sub-tab" onclick="showSubTab('tugas')">PR &amp; Tugas</button>
+        <button class="sub-tab active" type="button" data-subtab="jadwal">Jadwal Pelajaran</button>
+        <button class="sub-tab" type="button" data-subtab="tugas">PR &amp; Tugas</button>
       </div>
       <div id="sub-jadwal"><div class="status-msg">Memuat jadwal...</div></div>
       <div id="sub-tugas" style="display:none;"><div class="status-msg">Memuat tugas...</div></div>
@@ -451,20 +451,20 @@
       <div id="quiz-score" class="score-box" style="display:none;"></div>
       <div id="list-kuis"><div class="status-msg">Memuat soal kuis...</div></div>
       <div id="quiz-actions" style="display:none; margin-top: 12px; gap: 8px;">
-        <button class="btn" onclick="cekNilai()">Periksa Nilai</button>
-        <button class="btn btn-outline" onclick="resetKuis()">Ulangi Kuis</button>
+        <button class="btn" id="btn-cek-nilai" type="button">Periksa Nilai</button>
+        <button class="btn btn-outline" id="btn-reset-kuis" type="button">Ulangi Kuis</button>
       </div>
     </section>
 
     <section id="tab-galeri" class="section">
       <div class="section-title">Galeri &amp; Arsip Video</div>
       <div class="sub-tabs">
-        <button class="sub-tab active" data-galeri="kegiatan" onclick="setGaleriTab('kegiatan')">Kegiatan</button>
-        <button class="sub-tab" data-galeri="angkatan" onclick="setGaleriTab('angkatan')">Angkatan</button>
-        <button class="sub-tab" data-galeri="youtube" onclick="setGaleriTab('youtube')">Video YouTube</button>
+        <button class="sub-tab active" type="button" data-galeri="kegiatan">Kegiatan</button>
+        <button class="sub-tab" type="button" data-galeri="angkatan">Angkatan</button>
+        <button class="sub-tab" type="button" data-galeri="youtube">Video YouTube</button>
       </div>
       <div class="filter-row">
-        <select id="filter-angkatan" class="filter-select" onchange="renderGaleri()">
+        <select id="filter-angkatan" class="filter-select">
           <option value="">Semua Angkatan</option>
         </select>
       </div>
@@ -478,12 +478,12 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Menu Bawah">
-    <button class="bnav-btn active" onclick="showTab('beranda')"><span class="icon">🏠</span><span>Beranda</span></button>
-    <button class="bnav-btn" onclick="showTab('jadwal-tugas')"><span class="icon">📅</span><span>Jadwal</span></button>
-    <button class="bnav-btn" onclick="showTab('materi')"><span class="icon">📚</span><span>Materi</span></button>
-    <button class="bnav-btn" onclick="showTab('kuis')"><span class="icon">📝</span><span>Kuis</span></button>
-    <button class="bnav-btn" onclick="showTab('galeri')"><span class="icon">🖼️</span><span>Galeri</span></button>
-    <button class="bnav-btn" onclick="showTab('guru')"><span class="icon">👩‍🏫</span><span>Guru</span></button>
+    <button class="bnav-btn active" type="button" data-tab="beranda"><span class="icon">🏠</span><span>Beranda</span></button>
+    <button class="bnav-btn" type="button" data-tab="jadwal-tugas"><span class="icon">📅</span><span>Jadwal</span></button>
+    <button class="bnav-btn" type="button" data-tab="materi"><span class="icon">📚</span><span>Materi</span></button>
+    <button class="bnav-btn" type="button" data-tab="kuis"><span class="icon">📝</span><span>Kuis</span></button>
+    <button class="bnav-btn" type="button" data-tab="galeri"><span class="icon">🖼️</span><span>Galeri</span></button>
+    <button class="bnav-btn" type="button" data-tab="guru"><span class="icon">👩‍🏫</span><span>Guru</span></button>
   </nav>
 
   <script>
@@ -506,17 +506,20 @@
     let galeriTabAktif = 'kegiatan';
 
     function showTab(name) {
+      const target = document.getElementById('tab-' + name);
+      if (!target) return;
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      document.querySelectorAll('.nav-btn, .bnav-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll(`.nav-btn[onclick="showTab('${name}')"], .bnav-btn[onclick="showTab('${name}')"]`)
-        .forEach(btn => btn.classList.add('active'));
+      target.classList.add('active');
+      document.querySelectorAll('.nav-btn, .bnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function showSubTab(name) {
-      document.querySelectorAll('#tab-jadwal-tugas .sub-tab').forEach(b => b.classList.remove('active'));
-      document.querySelector(`#tab-jadwal-tugas .sub-tab[onclick="showSubTab('${name}')"]`).classList.add('active');
+      document.querySelectorAll('#tab-jadwal-tugas .sub-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.subtab === name);
+      });
       document.getElementById('sub-jadwal').style.display = name === 'jadwal' ? 'block' : 'none';
       document.getElementById('sub-tugas').style.display = name === 'tugas' ? 'block' : 'none';
     }
@@ -544,7 +547,7 @@
       const headers = rows[0].map(h => h.toLowerCase().replace(/[^a-z0-9_]/g, '').trim());
       return rows.slice(1).map(r => {
         const obj = {};
-        headers.forEach((h, idx) => obj[h] = r[idx] || '');
+        headers.forEach((h, idx) => { obj[h] = r[idx] || ''; });
         return obj;
       });
     }
@@ -552,5 +555,319 @@
     async function fetchSheet(url) {
       if (!url) return [];
       const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(url + sep + '_t='
+      const res = await fetch(url + sep + '_t=' + Date.now());
+      if (!res.ok) throw new Error('Gagal memuat data');
+      return parseCSV(await res.text());
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, function(m) {
+        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m];
+      });
+    }
+
+    function badgeClass(label) {
+      const l = (label || '').toLowerCase();
+      if (l.includes('terbaru') || l.includes('penting')) return 'terbaru';
+      if (l.includes('aktif')) return 'aktif';
+      if (l.includes('selesai')) return 'selesai';
+      return '';
+    }
+
+    function renderInfoBanner() {
+      const banner = document.getElementById('home-info-banner');
+      const list = document.getElementById('home-info-list');
+      const toggle = document.getElementById('home-info-toggle');
+      if (!dataPengumuman.length) {
+        banner.style.display = 'none';
+        return;
+      }
+      banner.style.display = 'block';
+      const shown = tampilSemuaInfo ? dataPengumuman : dataPengumuman.slice(0, 1);
+      toggle.style.display = dataPengumuman.length > 1 ? 'inline-block' : 'none';
+      toggle.textContent = tampilSemuaInfo ? 'Ringkas' : 'Lihat semua (' + dataPengumuman.length + ')';
+      list.innerHTML = shown.map(i => `
+        <div class="info-item">
+          ${i.label ? `<span class="badge ${badgeClass(i.label)}">${escapeHTML(i.label)}</span>` : ''}
+          ${i.tanggal ? `<span style="font-size:11.5px; color:var(--muted); margin-right:4px;">${escapeHTML(i.tanggal)}</span>` : ''}
+          <span>${escapeHTML(i.isi)}</span>
+        </div>`).join('');
+    }
+
+    async function loadPengumuman() {
+      try {
+        const raw = await fetchSheet(SHEETS.pengumuman);
+        dataPengumuman = raw.filter(i => (i.isi || '').trim() !== '');
+        renderInfoBanner();
+      } catch (e) {
+        document.getElementById('home-info-banner').style.display = 'none';
+      }
+    }
+
+    async function loadJadwal() {
+      try {
+        const items = await fetchSheet(SHEETS.jadwal);
+        if (!items.length) {
+          document.getElementById('sub-jadwal').innerHTML = '<div class="status-msg">Belum ada jadwal pelajaran.</div>';
+          return;
+        }
+        document.getElementById('sub-jadwal').innerHTML = items.map(i => `
+          <div class="card">
+            <div class="meta"><span class="badge">${escapeHTML(i.hari)}</span><span>${escapeHTML(i.jam)}</span></div>
+            <h3 style="font-size:15px; margin-bottom:2px;">${escapeHTML(i.mapel)}</h3>
+            <p style="font-size:13px; color:var(--muted);">${escapeHTML(i.guru)}${i.catatan ? ' • ' + escapeHTML(i.catatan) : ''}</p>
+          </div>`).join('');
+      } catch (e) {
+        document.getElementById('sub-jadwal').innerHTML = '<div class="status-msg">Gagal memuat jadwal.</div>';
+      }
+    }
+
+    async function loadTugas() {
+      try {
+        const items = await fetchSheet(SHEETS.tugas);
+        if (!items.length) {
+          document.getElementById('sub-tugas').innerHTML = '<div class="status-msg">Belum ada PR / tugas.</div>';
+          document.getElementById('home-tugas').innerHTML = '<div class="status-msg">Belum ada tugas aktif.</div>';
+          return;
+        }
+        const renderItem = i => `
+          <div class="card">
+            <div class="meta">
+              <span class="badge ${badgeClass(i.status)}">${escapeHTML(i.status || 'Tugas')}</span>
+              <span>${escapeHTML(i.mapel)}</span>
+              ${i.deadline ? `<span>• Tenggat: ${escapeHTML(i.deadline)}</span>` : ''}
+            </div>
+            <h3 style="font-size:15px; margin-bottom:2px;">${escapeHTML(i.judul)}</h3>
+            <p style="font-size:13px; color:var(--muted);">${escapeHTML(i.keterangan)}</p>
+          </div>`;
+        document.getElementById('sub-tugas').innerHTML = items.map(renderItem).join('');
+        document.getElementById('home-tugas').innerHTML = items.slice(0, 2).map(renderItem).join('');
+      } catch (e) {
+        document.getElementById('sub-tugas').innerHTML = '<div class="status-msg">Gagal memuat tugas.</div>';
+        document.getElementById('home-tugas').innerHTML = '<div class="status-msg">Gagal memuat tugas.</div>';
+      }
+    }
+
+    async function loadMateri() {
+      try {
+        const items = await fetchSheet(SHEETS.materi);
+        if (!items.length) {
+          document.getElementById('list-materi').innerHTML = '<div class="status-msg">Belum ada materi belajar.</div>';
+          return;
+        }
+        document.getElementById('list-materi').innerHTML = items.map(i => `
+          <div class="card">
+            <div class="meta"><span class="badge">${escapeHTML(i.mapel)}</span></div>
+            <h3 style="font-size:15px; margin-bottom:4px;">${escapeHTML(i.judul)}</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">${escapeHTML(i.ringkasan)}</p>
+            ${i.link ? `<a class="btn btn-outline" href="${escapeHTML(i.link)}" target="_blank" rel="noopener">Buka Materi</a>` : ''}
+          </div>`).join('');
+      } catch (e) {
+        document.getElementById('list-materi').innerHTML = '<div class="status-msg">Gagal memuat materi.</div>';
+      }
+    }
+
+    async function loadGuru() {
+      try {
+        const items = await fetchSheet(SHEETS.guru);
+        if (!items.length) {
+          document.getElementById('list-guru').innerHTML = '<div class="status-msg">Belum ada data guru.</div>';
+          return;
+        }
+        document.getElementById('list-guru').innerHTML = items.map(i => `
+          <div class="card">
+            <div class="meta"><span class="badge">${escapeHTML(i.jabatan || 'Guru')}</span></div>
+            <h3 style="font-size:15.5px; margin-bottom:2px;">${escapeHTML(i.nama)}</h3>
+            <p style="font-size:13px; color:var(--muted);">${escapeHTML(i.mapel)}${i.jam_layanan ? ' • Layanan: ' + escapeHTML(i.jam_layanan) : ''}</p>
+            ${i.kontak ? `<p style="font-size:13px; margin-top:6px;"><strong>Kontak:</strong> ${escapeHTML(i.kontak)}</p>` : ''}
+          </div>`).join('');
+      } catch (e) {
+        document.getElementById('list-guru').innerHTML = '<div class="status-msg">Gagal memuat data guru.</div>';
+      }
+    }
+
+    function ambilKunci(s) {
+      const raw = String(s.kunci || s.jawaban || s.key || '').trim().toUpperCase();
+      const match = raw.match(/[A-D]/);
+      return match ? match[0] : '';
+    }
+
+    async function loadKuis() {
+      try {
+        const raw = await fetchSheet(SHEETS.soal);
+        dataSoal = raw.filter(s => (s.tanya || s.pertanyaan || '').trim() !== '');
+        if (!dataSoal.length) {
+          document.getElementById('list-kuis').innerHTML = '<div class="status-msg">Belum ada soal kuis.</div>';
+          return;
+        }
+        sudahDiperiksa = false;
+        renderKuis();
+        document.getElementById('quiz-actions').style.display = 'flex';
+      } catch (e) {
+        document.getElementById('list-kuis').innerHTML = '<div class="status-msg">Gagal memuat soal kuis.</div>';
+      }
+    }
+
+    function renderKuis() {
+      document.getElementById('list-kuis').innerHTML = dataSoal.map((s, idx) => {
+        const pertanyaan = s.tanya || s.pertanyaan || '';
+        const noSoal = s.no || (idx + 1);
+        const mapel = s.mapel || '';
+        const kunci = ambilKunci(s);
+        const bahas = s.bahas || s.pembahasan || '';
+        const opsi = [
+          { key: 'A', text: s.a || s.opsi_a },
+          { key: 'B', text: s.b || s.opsi_b },
+          { key: 'C', text: s.c || s.opsi_c },
+          { key: 'D', text: s.d || s.opsi_d }
+        ].filter(o => (o.text || '').trim() !== '');
+        const found = opsi.find(o => o.key === kunci);
+        const teksKunci = found ? found.text : '';
+
+        return `
+          <div class="card">
+            ${mapel ? `<div class="meta"><span class="badge">${escapeHTML(mapel)}</span></div>` : ''}
+            <p style="font-weight:600; margin-bottom:6px;">${escapeHTML(noSoal)}. ${escapeHTML(pertanyaan)}</p>
+            ${opsi.map(o => {
+              let cls = 'quiz-option';
+              if (jawabanUser[idx] === o.key) cls += ' selected';
+              if (sudahDiperiksa) {
+                if (o.key === kunci) cls += ' correct';
+                else if (jawabanUser[idx] === o.key && o.key !== kunci) cls += ' wrong';
+              }
+              return `<button class="${cls}" type="button" data-qidx="${idx}" data-okey="${o.key}" ${sudahDiperiksa ? 'disabled' : ''}><strong>${o.key}.</strong> ${escapeHTML(o.text)}</button>`;
+            }).join('')}
+            ${sudahDiperiksa ? `
+              <div class="pembahasan-box">
+                <div class="pembahasan-kunci">Jawaban Benar: ${escapeHTML(kunci || '-')}${teksKunci ? ' — ' + escapeHTML(teksKunci) : ''}</div>
+                <div>${bahas ? escapeHTML(bahas) : 'Belum ada catatan pembahasan untuk soal ini.'}</div>
+              </div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function cekNilai() {
+      if (!dataSoal.length) return;
+      let benar = 0;
+      dataSoal.forEach((s, idx) => {
+        const kunci = ambilKunci(s);
+        if (kunci && (jawabanUser[idx] || '').toUpperCase() === kunci) benar++;
+      });
+      const skor = Math.round((benar / dataSoal.length) * 100);
+      const box = document.getElementById('quiz-score');
+      box.style.display = 'block';
+      box.textContent = 'Nilai Kamu: ' + skor + ' (' + benar + ' benar dari ' + dataSoal.length + ' soal)';
+      sudahDiperiksa = true;
+      renderKuis();
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetKuis() {
+      jawabanUser = {};
+      sudahDiperiksa = false;
+      document.getElementById('quiz-score').style.display = 'none';
+      renderKuis();
+    }
+
+    function ekstrakYouTubeId(url) {
+      const m = String(url || '').match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function setGaleriTab(tab) {
+      galeriTabAktif = tab;
+      document.querySelectorAll('#tab-galeri .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.galeri === tab));
+      renderGaleri();
+    }
+
+    function isiFilterAngkatan() {
+      const sel = document.getElementById('filter-angkatan');
+      const angkatanUnik = [...new Set(dataGaleri.map(g => (g.angkatan || '').trim()).filter(Boolean))].sort().reverse();
+      sel.innerHTML = '<option value="">Semua Angkatan</option>' +
+        angkatanUnik.map(a => `<option value="${escapeHTML(a)}">Angkatan ${escapeHTML(a)}</option>`).join('');
+    }
+
+    function renderGaleri() {
+      const angkatanDipilih = document.getElementById('filter-angkatan').value;
+      const box = document.getElementById('list-galeri');
+
+      const items = dataGaleri.filter(g => {
+        const tipe = (g.tipe || '').toLowerCase();
+        const ytId = ekstrakYouTubeId(g.link_youtube || g.link_media);
+        if (galeriTabAktif === 'youtube' && !ytId && tipe !== 'video') return false;
+        if (galeriTabAktif === 'kegiatan' && tipe === 'video') return false;
+        if (angkatanDipilih && (g.angkatan || '').trim() !== angkatanDipilih) return false;
+        return true;
+      });
+
+      if (!items.length) {
+        box.innerHTML = '<div class="status-msg">Belum ada foto atau video untuk filter ini.</div>';
+        return;
+      }
+
+      box.innerHTML = items.map(g => {
+        const ytId = ekstrakYouTubeId(g.link_youtube || g.link_media);
+        const media = ytId
+          ? `<div class="video-frame"><iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen loading="lazy"></iframe></div>`
+          : (g.link_media ? `<img class="gallery-img" src="${escapeHTML(g.link_media)}" alt="${escapeHTML(g.judul)}" loading="lazy">` : '');
+
+        return `
+          <div class="card">
+            ${media}
+            <div class="meta">
+              ${g.angkatan ? `<span class="badge">Angkatan ${escapeHTML(g.angkatan)}</span>` : ''}
+              ${g.tanggal ? `<span>${escapeHTML(g.tanggal)}</span>` : ''}
+            </div>
+            <h3 style="font-size:15px; margin-bottom:4px;">${escapeHTML(g.judul)}</h3>
+            ${g.keterangan ? `<p style="font-size:13px; color:var(--muted);">${escapeHTML(g.keterangan)}</p>` : ''}
+            ${g.link_youtube ? `<a class="btn btn-outline" style="margin-top:8px;" href="${escapeHTML(g.link_youtube)}" target="_blank" rel="noopener">Buka di YouTube</a>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    async function loadGaleri() {
+      try {
+        dataGaleri = await fetchSheet(SHEETS.galeri);
+        isiFilterAngkatan();
+        renderGaleri();
+      } catch (e) {
+        document.getElementById('list-galeri').innerHTML = '<div class="status-msg">Gagal memuat galeri.</div>';
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      const tabBtn = e.target.closest('[data-tab]');
+      if (tabBtn) { showTab(tabBtn.dataset.tab); return; }
+
+      const subBtn = e.target.closest('[data-subtab]');
+      if (subBtn) { showSubTab(subBtn.dataset.subtab); return; }
+
+      const galBtn = e.target.closest('[data-galeri]');
+      if (galBtn) { setGaleriTab(galBtn.dataset.galeri); return; }
+
+      const optBtn = e.target.closest('.quiz-option');
+      if (optBtn && !sudahDiperiksa) {
+        jawabanUser[Number(optBtn.dataset.qidx)] = optBtn.dataset.okey;
+        renderKuis();
+      }
+    });
+
+    document.getElementById('home-info-toggle').addEventListener('click', function() {
+      tampilSemuaInfo = !tampilSemuaInfo;
+      renderInfoBanner();
+    });
+    document.getElementById('filter-angkatan').addEventListener('change', renderGaleri);
+    document.getElementById('btn-cek-nilai').addEventListener('click', cekNilai);
+    document.getElementById('btn-reset-kuis').addEventListener('click', resetKuis);
+
+    loadPengumuman();
+    loadJadwal();
+    loadTugas();
+    loadMateri();
+    loadKuis();
+    loadGaleri();
+    loadGuru();
+  </script>
+</body>
+</html>
 
